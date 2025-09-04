@@ -1,6 +1,7 @@
 import { Theme } from '@mui/material';
 
 const Card = (theme: Theme) => {
+
     return {
         MuiCard: {
             styleOverrides: {

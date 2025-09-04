@@ -3,6 +3,9 @@ import { Outlet } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import DashboardNavbar from '@/layouts/dashboard/DashboardNavbar';
 import DashboardSidebar from '@/layouts/dashboard/DashboardSidebar';
+import { Alert, AlertColor, Snackbar, SnackbarCloseReason } from '@mui/material';
+import { useAtom } from 'jotai';
+import { snackbarAtom } from '@/core/state/store';
 
 const APP_BAR_MOBILE = 64;
 const APP_BAR_DESKTOP = 92;
@@ -29,6 +32,10 @@ const MainStyle = styled('div')(({ theme }) => ({
 const DashboardLayout = () => {
     const [open, setOpen] = useState(false);
 
+    
+
+    
+
     return (
         <RootStyle>
             <DashboardNavbar onOpenSidebar={() => setOpen(true)} />
@@ -36,6 +43,7 @@ const DashboardLayout = () => {
             <MainStyle>
                 <Outlet />
             </MainStyle>
+           
         </RootStyle>
     );
 };

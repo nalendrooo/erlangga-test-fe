@@ -8,6 +8,7 @@ import NavSection from '@/components/NavSection';
 import { MHidden } from '@/components/@material-extend';
 import sidebarConfig from './SidebarConfig';
 import account from '@/_mocks_/account';
+import useUserData from '@/features/_global/hooks/useUserData';
 
 const DRAWER_WIDTH = 280;
 
@@ -22,7 +23,6 @@ const AccountStyle = styled('div')(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(2, 2.5),
-    // borderRadius: theme.shape.borderRadiusSm,
     backgroundColor: theme.palette.grey[200]
 }));
 
@@ -34,6 +34,8 @@ interface Props {
 const DashboardSidebar = (props: Props): JSX.Element => {
     const { isOpenSidebar, onCloseSidebar } = props;
     const { pathname } = useLocation();
+
+    const { decodedToken: user } = useUserData()
 
     useEffect(() => {
         if (isOpenSidebar) {
@@ -60,10 +62,10 @@ const DashboardSidebar = (props: Props): JSX.Element => {
                         <Avatar src={account.photoURL} alt="photoURL" />
                         <Box sx={{ ml: 2 }}>
                             <Typography variant="subtitle2" sx={{ color: 'text.primary' }}>
-                                {account.displayName}
+                                {user?.nama}
                             </Typography>
                             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                                {account.role}
+                                {user?.email}
                             </Typography>
                         </Box>
                     </AccountStyle>

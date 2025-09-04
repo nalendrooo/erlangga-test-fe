@@ -1,7 +1,8 @@
-import { Link as RouterLink, Outlet } from 'react-router-dom';
+import { Link as RouterLink, Outlet, useNavigate } from 'react-router-dom';
 import React from 'react';
 import { styled } from '@mui/material/styles';
 import Logo from '@/components/Logo';
+import useUserData from '@/features/_global/hooks/useUserData';
 
 const HeaderStyle = styled('header')(({ theme }) => ({
     top: 0,
@@ -16,6 +17,12 @@ const HeaderStyle = styled('header')(({ theme }) => ({
 }));
 
 const LogoOnlyLayout = (): JSX.Element => {
+    const { decodedToken } = useUserData()
+    const navigate = useNavigate()
+
+    if (decodedToken) {
+        navigate('/dashboard', { replace: true })
+    }
     return (
         <>
             <HeaderStyle>
